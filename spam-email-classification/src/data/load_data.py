@@ -1,19 +1,11 @@
-def load_data(url):
-    import pandas as pd
+import pandas as pd
+import os
 
-    # Load the dataset from the specified URL
-    data = pd.read_csv(url)
-
-    # Preprocess the data (e.g., handle missing values, encode categorical variables)
-    data.dropna(inplace=True)
-
-    return data
-
-def preprocess_data(data):
-    # Example preprocessing steps
-    # Convert labels to binary (spam = 1, not spam = 0)
-    data['label'] = data['label'].map({'spam': 1, 'ham': 0})
-
-    # Additional preprocessing can be added here
-
+def load_data():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    data_path = os.path.join(base_dir, '..', '..', 'data', 'spam.csv')
+    data = pd.read_csv(data_path, encoding='latin-1')
+    data = data[['v1', 'v2']]
+    data.columns = ['label', 'message']
+    data.dropna(subset=['message'], inplace=True)
     return data
